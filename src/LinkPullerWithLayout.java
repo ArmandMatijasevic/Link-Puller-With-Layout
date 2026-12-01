@@ -64,37 +64,6 @@ public class LinkPullerWithLayout {
                     System.out.println("restarting...");
                     rerun = true;
                 } //if the user enters 'r' the process restarts
-                else if (restart.equals("art")){
-                    System.out.println("⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠛⠉⠉⠉⠛⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⣿⣿⣿⣿⣿⡿⠋⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⣿⣿⣿⣿⡿⠁⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⣿⣿⣿⡿⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⣹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⣿⡿⠿⠁⠀⠀⠀⠀⠀⠀⢠⣤⣠⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⣿⡧⠀⠀⠀⠀⠀⠀⠀⠀⢺⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⣿⢀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢻⣿⣿⣿⣿⣏⠀⠀⣉⣿⣿⣿⣿⣿⣿⡏⠀⠀⠀⠀⠉⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⣿⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢻⣿⣿⣷⣤⢠⣼⣿⣿⣿⣿⣿⣿⠁⠀⠀⠀⠀⠀⠀⢹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⣿⣍⡄⠆⢀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⣿⡛⢈⣹⣿⣿⣿⣿⣿⡋⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⣿⣿⣷⣦⣎⣤⠀⠀⠀⠀⠀⠀⣾⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⢼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⣿⣿⣿⣿⣿⣟⡀⠀⠀⠀⠀⢠⣿⣿⣿⣿⠛⠋⠘⣿⣿⣿⣿⣿⣿⣿⣿⡆⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⣿⣿⣿⣿⣿⡿⠁⠀⠀⠀⠀⠀⠈⠉⠉⠁⠀⠀⠀⠀⢻⣿⣿⣿⣿⣿⡟⠁⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⣿⣿⣿⣿⠟⠁⠀⠀⠀⠀⠀⠀⢲⣶⣶⣶⣄⠀⠀⠀⢿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⣿⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⡏⠀⠀⠀⠈⢿⣿⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⣿⡿⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣿⣿⣿⣆⠀⠀⠀⠈⢿⡿⠁⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⡿⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣿⣿⣿⣧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⡟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣿⣿⣿⣿⣆⠀⠀⢀⣀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⢰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣴⣾⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⣿⣿⣶⣆⣀⡀⠀⠀⠀⠀⢀⣀⣀⣀⣴⣿⣿⣿⣿⡿⠿⠟⠋⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⣿⣿⣿⣿⣿⠏⠀⠀⠀⠀⣿⣿⣿⣿⣿⡿⠛⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⣿⣿⣿⣿⡏⠀⠀⠀⠀⠀⢿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⣿⣿⣿⣿⠁⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣧⡀⠀⠀⠀⠀⠀⠐⣶⣶⣶⠀⠀⠀⠀⠀⢠⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⣿⣿⣿⣿⠀⠀⢰⣧⠀⠀⢸⣿⣿⣿⣿⣿⣿⣦⡀⠀⠀⠀⠀⠘⢿⣿⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
-                            "⣿⣿⣿⣿⣿⠇⠀⢰⣿⣿⣇⠀⠈⣿⣿⣿⣿⣿⣿⣿⣿⣦⡀⠀⠀⠀⠀⠻⡀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠿⢿\n" +
-                            "⣿⣿⣿⠉⠁⠀⢀⣿⣿⣿⡿⠄⠀⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⢘\n" +
-                            "⣿⣿⠃⡀⠀⠀⣿⣿⣿⣿⠁⠀⠀⠸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿\n" +
-                            "⣿⣿⣾⡇⠀⢰⣿⣿⣿⣿⡇⢀⠀⠀⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠀⠀⠀⠀⠀⠀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⠟⠀⠀⣸\n" +
-                            "⣿⣿⣿⣷⣤⣀⣿⣿⣿⣿⣷⣾⣧⣀⣀⣸⣿⣿⣿⣿⣿⣿⣄⣀⣀⣀⣀⣤⣦⣤⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣾⣿⣿⣿"); //amazing pixel art if the user enters 'art'
-                }
                 else  {
                     rerun = false; //if anything besides 'art' or 'r' is entered, it stops
                 }
@@ -122,7 +91,7 @@ public class LinkPullerWithLayout {
 
         JPanel inputPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         topPanel.add(inputPanel, BorderLayout.NORTH);
-        JLabel inputLabel = new JLabel("Input:");
+        JLabel inputLabel = new JLabel("Link:");
         inputPanel.add(inputLabel);
         ia = new JTextField(50);
         inputPanel.add(ia);
@@ -167,16 +136,22 @@ public class LinkPullerWithLayout {
     private class ButtonClickListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             String command = e.getActionCommand();
+            int sumbits = 0;
 
             if (command.equals("Submit")) {
-                oa.append(ia.getText() + "\n");// googled how to go down to the next line: https://stackoverflow.com/questions/20706206/insert-line-break-in-java
+                inputLabel.setText("Must Include: ");
+                sumbits ++;
             }
             else if (command.equals("Reset")) {
                 ia.setText("");
                 oa.setText("");
+                inputLabel.setText("Link: ");
             }
             else if (command.equals("AddLineBreak")){
                 oa.append("------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n");
+            }
+            if (sumbits >=2){
+                //run the link pulling
             }
 
         }
