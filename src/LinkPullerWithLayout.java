@@ -78,7 +78,7 @@ public class LinkPullerWithLayout {
 
                 while ((line = reader.readLine()) != null) {
                     int start = 0; //The start starts at 0
-                    while ((start = line.indexOf("https://", start)) != -1) { //finds all URLs starting with 'https://'
+                    while ((start = line.indexOf("https://", start)) != -1) {//ADD "href=" //finds all URLs starting with 'https://'
                         String shortline = line.substring(start); //shortened line starts at https
                         int endDoubleQuote = shortline.indexOf("\""); //finds the next double quote in the line
                         int endSingleQuote = shortline.indexOf("'"); //finds the next single quote in the line
@@ -142,33 +142,25 @@ public class LinkPullerWithLayout {
 
             int sumbits = 0;
 
-            if(command.equals("Submit"))
-
-            {
+            if(command.equals("Submit")) {
                 inputLabel.setText("Must Include: ");
                 sumbits++;
                 oa.append("hi");
+                //linkPulling();
             }
-            else if(command.equals("Reset"))
-
-            {
+            else if(command.equals("Reset")) {
                 ia.setText("");
                 oa.setText("");
                 inputLabel.setText("Link: ");
+                //rerun = true;
             }
-            else if(command.equals("AddLineBreak"))
-
-            {
+            else if(command.equals("AddLineBreak")) {
                 oa.append("-------------------------------------------------------------------------------------------------------------------------------------------------\n");
             }
-            if(sumbits >=2)
-
-            {
+            if(sumbits >=2) {
                 //run the link pulling
-
+                oa.append("67");
             }
         }
-
-
     }
 }
