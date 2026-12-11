@@ -15,6 +15,8 @@ public class LinkPullerWithLayout {
     private int WIDTH = 800;
     private int HEIGHT = 700;
     private JLabel inputLabel;
+    private String chosenURL;
+    private int submits = 0;
 //
 
     public LinkPullerWithLayout() {
@@ -133,6 +135,7 @@ public class LinkPullerWithLayout {
         addLineBreakButton.addActionListener(new ButtonClickListener());
         controlPanel.add(addLineBreakButton);
 
+
         mainFrame.setVisible(true);// always have to set mainframe visibility to true when changing something on it
     }
 
@@ -140,27 +143,41 @@ public class LinkPullerWithLayout {
         public void actionPerformed(ActionEvent e) {
             String command = e.getActionCommand();
 
-            int sumbits = 0;
-
             if(command.equals("Submit")) {
-                inputLabel.setText("Must Include: ");
-                sumbits++;
-                oa.append("hi");
-                //linkPulling();
+                if (submits == 0){
+                    chosenURL = ia.getText().trim();
+                    if (chosenURL.isEmpty()){
+                        // do something maybe (spicy extenction?)
+                    }
+                    inputLabel.setText("Must Include: ");
+                    submits = 1;
+                    oa.append("hi");
+
+                }
+                else if (submits == 1){
+                    String chosenFilter = ia.getText().trim();
+                }
+                linkPulling(chosenURL, chosenFilter);
+                submits = 0;
+                chosenURL = null;
+                ia.setText("");
+                inputLabel.setText("Link: ");
             }
             else if(command.equals("Reset")) {
                 ia.setText("");
                 oa.setText("");
                 inputLabel.setText("Link: ");
+                chosenURL = null;
+                submits = 0;
                 //rerun = true;
             }
             else if(command.equals("AddLineBreak")) {
                 oa.append("-------------------------------------------------------------------------------------------------------------------------------------------------\n");
             }
-            if(sumbits >=2) {
+            //if(submits >=2) {
                 //run the link pulling
-                oa.append("67");
-            }
+             //   oa.append("67");
+           // }
         }
     }
 }
