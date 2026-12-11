@@ -17,6 +17,7 @@ public class LinkPullerWithLayout {
     private JLabel inputLabel;
     private String chosenURL;
     private int submits = 0;
+    private String chosenFilter;
 //
 
     public LinkPullerWithLayout() {
@@ -63,13 +64,13 @@ public class LinkPullerWithLayout {
         mainFrame.setVisible(true);
     }
 
-    private void linkPulling(){
+    private void linkPulling(String filter, String chosenURL){
         Scanner scanner = new Scanner(System.in);
         try {
             boolean rerun = true;
             while (rerun == true) {//the first time rerun is true, then it is only true if the user enters 'r' at the end
-                String chosenURL = ia.getText();//captures the input directly into a String variable
-                String chosenFilter = ia.getText();
+                chosenURL = ia.getText();//captures the input directly into a String variable
+                filter = ia.getText();
                 URL fred = new URL(chosenURL); //uses the user inputted URL
                 URLConnection urlc = fred.openConnection();
                 urlc.setRequestProperty("User-Agent", "Mozilla 5.0 (Windows; U; " + "Windows NT 5.1; en-US; rv:1.8.0.11) ");
@@ -155,9 +156,9 @@ public class LinkPullerWithLayout {
 
                 }
                 else if (submits == 1){
-                    String chosenFilter = ia.getText().trim();
+                    chosenFilter = ia.getText().trim();
                 }
-                linkPulling(chosenURL, chosenFilter);
+                linkPulling(chosenFilter, chosenURL);
                 submits = 0;
                 chosenURL = null;
                 ia.setText("");
