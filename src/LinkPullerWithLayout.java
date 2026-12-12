@@ -5,7 +5,6 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.URL;
 import java.net.URLConnection;
-import java.util.Scanner;
 
 public class LinkPullerWithLayout {
     private JFrame mainFrame;
@@ -36,7 +35,7 @@ public class LinkPullerWithLayout {
         JPanel topPanel = new JPanel();
         topPanel.setLayout(new BorderLayout());
         mainFrame.add(topPanel, BorderLayout.NORTH);
-
+//input area
         JPanel inputPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         topPanel.add(inputPanel, BorderLayout.NORTH);
         inputLabel = new JLabel("Link:");
@@ -48,7 +47,7 @@ public class LinkPullerWithLayout {
         controlPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
         addButtons();
         topPanel.add(controlPanel, BorderLayout.CENTER);
-
+//output area
         oa = new JTextArea();
         oa.setEditable(false);
         Font customFont = new Font("Arial", Font.BOLD, 18);
@@ -65,18 +64,16 @@ public class LinkPullerWithLayout {
     }
 
     private void linkPulling(String filter, String chosenURL){
-        Scanner scanner = new Scanner(System.in);
         try {
             boolean rerun = true;
             while (rerun == true) {//the first time rerun is true, then it is only true if the user enters 'r' at the end
-                chosenURL = ia.getText();//captures the input directly into a String variable
-                filter = ia.getText();
                 URL fred = new URL(chosenURL); //uses the user inputted URL
                 URLConnection urlc = fred.openConnection();
                 urlc.setRequestProperty("User-Agent", "Mozilla 5.0 (Windows; U; " + "Windows NT 5.1; en-US; rv:1.8.0.11) ");
                 BufferedReader reader = new BufferedReader(
                         new InputStreamReader(urlc.getInputStream()));
                 String line;
+                int linksFound = 0;
 
 
                 while ((line = reader.readLine()) != null) {
@@ -96,23 +93,20 @@ public class LinkPullerWithLayout {
                         if (end != 0) {
                             String singleURL = shortline.substring(0, end); //shortens shortline to just the URL
                             if (singleURL.contains(chosenFilter)) {
-                                System.out.println(singleURL); //prints out only the URL, so long as end is not 0 and contains the user inputted filter
-                                oa.append(singleURL);
+                                oa.append(singleURL + "\n");
+                                linksFound ++;
                             }
                         }
+
                         start++; //adds +one to the start
+
                     }
+
+                }
+                if (linksFound == 0){ // if no links are found, tell that to the user
+                    oa.append("No links found.\n");
                 }
                 rerun = false; //does not rerun the program until the user chooses to
-                System.out.println("Enter 'r' to rerun the program, or enter 'art' to see some art!");
-                String restart = scanner.nextLine();
-                if (restart.equals("r")) {
-                    System.out.println("restarting...");
-                    rerun = true;
-                } //if the user enters 'r' the process restarts
-                else {
-                    rerun = false; //if anything besides 'art' or 'r' is entered, it stops
-                }
                 reader.close();
             }
 
@@ -122,7 +116,7 @@ public class LinkPullerWithLayout {
         }
     }
 
-    private void addButtons() {
+    private void addButtons() { //all of the buttons being used
         JButton submitButton = new JButton("Submit");
         submitButton.setActionCommand("Submit");
         submitButton.addActionListener(new ButtonClickListener());
@@ -144,41 +138,45 @@ public class LinkPullerWithLayout {
         public void actionPerformed(ActionEvent e) {
             String command = e.getActionCommand();
 
-            if(command.equals("Submit")) {
-                if (submits == 0){
-                    chosenURL = ia.getText().trim();
-                    if (chosenURL.isEmpty()){
-                        // do something maybe (spicy extenction?)
-                    }
-                    inputLabel.setText("Must Include: ");
-                    submits = 1;
-                    oa.append("hi");
+            if (command.equals("Submit")) {
 
+                if (submits == 0) { //At the beginning and after each reset, when the submit button is pressed, get ready for the filter
+                    chosenURL = ia.getText().trim();
+
+                    if (chosenURL.isEmpty()) { //If it's empty, tell that to the user
+                        oa.append("Please enter a URL.\n");
+                        return;
+                    }
+
+                    inputLabel.setText("Filter: ");
+                    submits = 1;
+                    ia.setText("");
                 }
-                else if (submits == 1){
+
+                else if (submits == 1) { //After the user submits the URL and Filter, run the link pulling
                     chosenFilter = ia.getText().trim();
+
+                    linkPulling(chosenFilter, chosenURL);
+
+                    submits = 0;
+                    chosenURL = null;
+                    ia.setText("");
+                    inputLabel.setText("Link: ");
                 }
-                linkPulling(chosenFilter, chosenURL);
-                submits = 0;
-                chosenURL = null;
-                ia.setText("");
-                inputLabel.setText("Link: ");
             }
-            else if(command.equals("Reset")) {
+
+            else if (command.equals("Reset")) { //resets the program
                 ia.setText("");
                 oa.setText("");
                 inputLabel.setText("Link: ");
                 chosenURL = null;
+                chosenFilter = null;
                 submits = 0;
-                //rerun = true;
             }
-            else if(command.equals("AddLineBreak")) {
+
+            else if (command.equals("AddLineBreak")) { //add a line break - my extension
                 oa.append("-------------------------------------------------------------------------------------------------------------------------------------------------\n");
             }
-            //if(submits >=2) {
-                //run the link pulling
-             //   oa.append("67");
-           // }
         }
     }
 }
